@@ -104,18 +104,16 @@ curl -i http://127.0.0.1:8080/api/catalog/products
 
 ## MCP command
 
-The MCP server is part of the agent; run it from the project directory:
+The JVM SDK keeps the agent in the user cache, off `PATH`. Put the agent on
+`PATH` once, then set the server up from the project directory:
 
 ```bash
-claude mcp add --scope project tracepanel -- tracepanel-agent mcp
+npm install -g @tracepanel/agent
+tracepanel-agent mcp install
 ```
 
-JSON config: `"command": "tracepanel-agent"`, `"args": ["mcp"]`. The JVM SDK
-keeps the agent in the user cache, not on `PATH`
-(`~/.cache/tracepanel/agent/<version>/<platform>/tracepanel-agent`). If
-`tracepanel-agent` isn't on the coding agent's `PATH`, give that full path as
-the command. `--dir DIR` names a store other than `.tracepanel`; `--values`
-adds SQL parameters to answers.
+It writes the server into the project's `.mcp.json` (and the other clients'
+configs) as `tracepanel-agent mcp`, run from the project directory.
 
 ## Pitfalls
 

@@ -7,6 +7,11 @@ disable-model-invocation: true
 Write the runtime report of the change in this working tree with the
 `tracepanel` MCP tools. Title: $ARGUMENTS
 
+Before anything else: this needs the `tracepanel` MCP tools. If they aren't
+available, run the `tracepanel-setup` skill (or just the SDK's
+`mcp install` when Tracepanel is already in the app), ask the user to reload
+the MCP servers with `/mcp`, and stop until they are there.
+
 1. Find the endpoint the change is about (`git diff`, then `find_traces`
    with its route). Take the newest trace before the change as "before" and
    the newest after it as "after"; when there is no after trace yet,

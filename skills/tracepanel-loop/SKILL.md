@@ -7,9 +7,13 @@ description: Verifies a code change at runtime with Tracepanel and shows the use
 
 Reading the code tells what should happen; the trace tells what did. Run this
 loop for every change to code a request, task or command runs, and finish
-with a report the user can read. The tools are the `tracepanel` MCP server's.
-If they are missing, or answer that there is no store, use the
-`tracepanel-setup` skill first.
+with a report the user can read. The tools are the `tracepanel` MCP server's,
+set up in the project's config by `mcp install`. If they are missing, use the
+`tracepanel-setup` skill (or the SDK's `mcp install` when Tracepanel is
+already in the app), then ask the user to reload the MCP servers (`/mcp` in
+Claude Code) and continue once the tools are there. If they answer that
+there is no store, the app hasn't recorded a trace yet: start it and make a
+request.
 
 ## The loop
 

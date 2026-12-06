@@ -66,11 +66,12 @@ command for this project, and a short block of instructions into `AGENTS.md`
 `--client claude,cursor,vscode,codex` (or `all`) names the clients when the
 project has none of their files yet. Show the user the lines it printed.
 
-A coding agent loads new MCP servers when it starts. Claude Code asks to
-approve a project's `.mcp.json` servers on its next start; Codex reads
-`.codex/config.toml` only in a trusted project. If the `tracepanel` tools
-aren't in this session yet, finish the steps below with the command line and
-tell the user to restart the session.
+The project's config is the one place the server is set up: only the SDK
+knows the command that runs it. A coding agent loads a new server when it
+reloads its MCP servers. If the `tracepanel` tools aren't in this session
+yet, finish the steps below with the command line, then ask the user to
+reload: in Claude Code, `/mcp` (approve the `tracepanel` server, or restart
+the session); Codex reads `.codex/config.toml` only in a trusted project.
 
 ## 4. Start the app and confirm traces
 
