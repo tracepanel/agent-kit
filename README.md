@@ -28,7 +28,6 @@ GET /api/catalog/products: 74 → 2 SQL, 17 ms → 8 ms, 3 N+1 fixed
 | `/tracepanel:verify [focus]` | Verifies the change in the working tree: the endpoints it touches, requested, checked and reported. |
 | `/tracepanel:why-slow <endpoint>` | Where an endpoint's time goes: SQL, calls, issues, a CPU profile when needed. |
 | `/tracepanel:report [title]` | The before/after report of the change, for the PR or the chat. |
-| MCP server | `tracepanel-agent mcp`, the server of Tracepanel's agent, when the agent is on `PATH`. |
 
 The kit needs Tracepanel 0.18 or newer: `mcp install`, `request`, `check`,
 `baseline_save` and `report` came with it.
@@ -60,15 +59,13 @@ To give the whole team the plugin, commit it in the project's
 }
 ```
 
-### The MCP server and your SDK
+### The MCP server
 
-The plugin starts `tracepanel-agent mcp` from the project's directory. That
-works when the `tracepanel-agent` program is on `PATH`: an activated
-virtualenv with the `tracepanel` package, or `npm install -g
-@tracepanel/agent`. The SDKs keep the agent off `PATH` otherwise (in
-`node_modules`, a uv environment or a download cache), so set the server up
-in the project with your SDK's command instead. The `tracepanel-setup` skill
-runs it for you:
+The plugin brings no MCP server of its own: the server lives in the project's
+config, because only your SDK knows the command that runs it on the project's
+store. The `tracepanel-setup` skill sets it up with the SDK's command, and the
+slash commands and skills run it first when the `tracepanel` tools are
+missing:
 
 | SDK | Command |
 | --- | --- |
@@ -76,27 +73,21 @@ runs it for you:
 | Python with pip | `tracepanel mcp install`, from the project's virtualenv |
 | JavaScript | `npx @tracepanel/js mcp install` |
 | Go | `go run github.com/tracepanel/tracepanel-go/cmd/tracepanel mcp install` |
-| Java, Kotlin | `tracepanel-agent mcp install` |
+| Java, Kotlin | `tracepanel-agent mcp install`, with the agent on `PATH` (`npm install -g @tracepanel/agent`) |
 
 It writes the server into `.mcp.json` (and `.cursor/mcp.json`,
-`.vscode/mcp.json`, `.codex/config.toml` for the clients the project uses),
-with the command that runs the SDK's agent on the project's store, and a short
-block on the loop into `AGENTS.md`. Commit them, and the team's coding agents
-get the server with or without the plugin.
-
-Claude Code connects once when the project's server and the plugin's run the
-same command and arguments. When they differ (an SDK's command, or a
-`--dir`), the session has both, reading the same store: turn the plugin's off
-in `/mcp`, or leave it. When `tracepanel-agent` isn't on `PATH`, the plugin's
-server shows as failed in `/mcp` and the project's answers.
+`.vscode/mcp.json`, `.codex/config.toml` for the clients the project uses)
+and a short block on the loop into `AGENTS.md`. Then reload the MCP servers
+with `/mcp` (or restart Claude Code) and approve `tracepanel`. Commit the
+files, and the team's coding agents get the server with or without the
+plugin.
 
 ## Use the skills in other agents
 
 The skills follow the [Agent Skills](https://agentskills.io/specification)
 format, which Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode and others
-read. The slash commands and the bundled MCP config are Claude Code's; other
-agents get the MCP server from `mcp install` (above) and the same loop from
-the skills.
+read. The slash commands are Claude Code's; every agent gets the MCP server
+from `mcp install` (above) and the loop from the skills.
 
 Install the skills with the [`skills`](https://github.com/vercel-labs/skills)
 command line, which knows where each agent looks:

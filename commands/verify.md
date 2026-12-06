@@ -7,6 +7,11 @@ disable-model-invocation: true
 Verify the change in this working tree at runtime with the `tracepanel` MCP
 tools, following the `tracepanel-loop` skill. Focus: $ARGUMENTS
 
+Before anything else: this needs the `tracepanel` MCP tools. If they aren't
+available, run the `tracepanel-setup` skill (or just the SDK's
+`mcp install` when Tracepanel is already in the app), ask the user to reload
+the MCP servers with `/mcp`, and stop until they are there.
+
 1. Find what changed: `git diff` and `git status` (and the branch's commits
    against the default branch when the tree is clean). Map the changed code
    to the endpoints, tasks or commands that run it. With a focus above, start
@@ -25,6 +30,5 @@ tools, following the `tracepanel-loop` skill. Focus: $ARGUMENTS
    show its Markdown as it is. End with the verdict in one line per
    endpoint.
 
-If the tools are missing or there is no store, say so and offer the
-`tracepanel-setup` skill. If the app isn't running, start it the way the
+If the app isn't running, start it the way the
 project does (in the background, on a free port), and stop it when done.

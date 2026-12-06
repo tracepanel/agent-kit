@@ -129,19 +129,16 @@ from `PATH`. Mirror: `TRACEPANEL_NPM_REGISTRY`; proxy: `HTTPS_PROXY`.
 
 ## MCP command
 
-The agent sits in the user cache, off `PATH`, so use the SDK's `tracepanel`
-command from the project directory:
+The agent sits in the user cache, off `PATH`, so the SDK's `tracepanel`
+command runs the MCP server. Set it up from the project directory:
 
 ```bash
-go install github.com/tracepanel/tracepanel-go/cmd/tracepanel@<version>
-claude mcp add --scope project tracepanel -- tracepanel mcp
+go run github.com/tracepanel/tracepanel-go/cmd/tracepanel mcp install
 ```
 
-JSON config: `"command": "tracepanel"`, `"args": ["mcp"]`. Without installing:
-`go run github.com/tracepanel/tracepanel-go/cmd/tracepanel@<version> mcp`.
-`--values` adds SQL parameters and local variables to answers. If the coding
-agent can't find `tracepanel` (`$(go env GOPATH)/bin` not on its `PATH`), give
-the full path.
+It writes the server into the project's `.mcp.json` (and the other clients'
+configs) with the command that runs it. `--values` adds SQL parameters and
+local variables to answers.
 
 ## Pitfalls
 

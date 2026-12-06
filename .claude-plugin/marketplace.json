@@ -9,7 +9,7 @@
     {
       "name": "tracepanel",
       "source": "./",
-      "description": "The Tracepanel MCP server, skills to set it up and to verify changes at runtime, and /tracepanel:verify, /tracepanel:why-slow and /tracepanel:report.",
+      "description": "Skills to set Tracepanel up in any stack and to verify changes at runtime, and /tracepanel:verify, /tracepanel:why-slow and /tracepanel:report.",
       "category": "development",
       "tags": ["observability", "performance", "mcp", "tracing"]
     }

@@ -8,6 +8,11 @@ Find out why this endpoint is slow, from its runtime behaviour: $ARGUMENTS
 
 Use the `tracepanel` MCP tools; don't guess from the code alone.
 
+Before anything else: this needs the `tracepanel` MCP tools. If they aren't
+available, run the `tracepanel-setup` skill (or just the SDK's
+`mcp install` when Tracepanel is already in the app), ask the user to reload
+the MCP servers with `/mcp`, and stop until they are there.
+
 1. `request` the endpoint (a path from the argument; a method other than GET
    or HEAD needs `request_write`, which asks the user first). Note the
    trace id, the time and the SQL count.
