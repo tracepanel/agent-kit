@@ -1,0 +1,15 @@
+{
+  "name": "tracepanel",
+  "displayName": "Tracepanel",
+  "version": "0.1.0",
+  "description": "Your coding agent checks what its change does at runtime (SQL, time, errors, issues) and shows you before and after, with Tracepanel.",
+  "author": {
+    "name": "Tracepanel",
+    "url": "https://tracepanel.dev"
+  },
+  "homepage": "https://tracepanel.dev/docs/ai-agents",
+  "repository": "https://github.com/tracepanel/agent-kit",
+  "license": "MIT",
+  "keywords": ["tracepanel", "observability", "performance", "n+1", "mcp", "profiling"],
+  "icon": "./.claude-plugin/icon.png"
+}

@@ -1,0 +1,13 @@
+{
+  "config": {
+    "default": true,
+    // Tables and commands run long; prose is wrapped by hand.
+    "MD013": false,
+    // A skill's frontmatter is its title.
+    "MD041": false,
+    // Go code is indented with tabs.
+    "MD010": { "code_blocks": false }
+  },
+  "globs": ["**/*.md"],
+  "ignores": ["node_modules/**"]
+}

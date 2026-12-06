@@ -1,0 +1,95 @@
+---
+name: tracepanel-loop
+description: Verifies a code change at runtime with Tracepanel and shows the user what it did. Saves a baseline, requests the changed endpoints, checks them (PASS or FAIL against budgets, the baseline, errors and new issues) and writes a before/after report with SQL, time, issues, console links and snapshot files. Use after changing code that a request, task or command runs (views, handlers, queries, serializers, ORM models, templates, middleware, tasks), before saying the work is done, and when the user asks what a change did, why an endpoint is slow, or for a report for a PR.
+---
+
+# Verify a change at runtime, then show it
+
+Reading the code tells what should happen; the trace tells what did. Run this
+loop for every change to code a request, task or command runs, and finish
+with a report the user can read. The tools are the `tracepanel` MCP server's.
+If they are missing, or answer that there is no store, use the
+`tracepanel-setup` skill first.
+
+## The loop
+
+1. **Before the change: record "before".**
+   - `find_traces` with `route:/the/path` (or `kind:task task:shop.tasks.*`) for a
+     recent trace of each endpoint you'll touch. None? `request` the path
+     once. Note each trace's id: it is the "before" of the report.
+   - `baseline_save` with a query for those endpoints, such as
+     `route:/api/orders*`. `check` then fails what got slower or ran more SQL
+     than before, not only what breaks a budget.
+2. **Make the change.** The app's autoreload picks it up; if the server
+   doesn't reload (production-mode servers, compiled languages), restart the
+   process you started.
+3. **Request what changed.**
+   - `request` with the path (GET or HEAD) returns the status, time, body and
+     the trace it left. Request every endpoint the change touches, including
+     ones it could slow down indirectly (a shared serializer, a model method).
+   - For POST, PUT, PATCH or DELETE use `request_write`: it changes the app's
+     data, so the client asks the user first. Say which request and why
+     before calling it. Prefer a test or a seeded dev database for writes.
+   - Tasks: request the endpoint that enqueues the task, then
+     `wait_for_trace` with `kind:task task:<its name>`. Tests: run them with
+     Tracepanel on (such as `pytest --tracepanel`), then `find_traces` with
+     the test's name.
+   - Auth: pass `headers`, such as `{"Authorization": "Bearer …"}`. If the
+     app's address is unknown, make one request with curl first, or start
+     the MCP server with `--app-url`.
+4. **Read what it did when needed.** A status of 400 or more, an error, or an
+   issue in the summary: `get_trace` (focus `issues`; `sql` for every
+   statement, `tree` for the whole call tree). Issues come with the line of
+   code and the fix, such as an N+1 with its `select_related()`; fix and go
+   back to step 3.
+5. **`check`** with the same query, or `trace` for one trace. `PASS`, or
+   `FAIL` with a line per broken rule: a budget (`sql 74 > 10`), the
+   baseline (`time 182 ms (baseline 31 ms, +487%)`), an error, a new issue.
+   Fix what it names. If the change makes a budget wrong on purpose, say so
+   and ask before raising it; never loosen `tracepanel.toml` silently.
+6. **`report`** with the before and after trace ids and a title, such as
+   "Fix N+1 in the product list". Show the user its Markdown as it is: the
+   summary line, the before/after table, the issues fixed or new with file
+   and line, the console links. It also writes `.tracepanel/reports/<date>-<slug>/`
+   with `report.md` and a snapshot HTML file of each trace. Put the Markdown
+   in the PR description when you open one, and name the snapshot files to
+   attach.
+
+One `check` per round, one `report` at the end. When several endpoints
+changed, report the one that matters most and list the others' `check`
+lines.
+
+## Profile when SQL doesn't explain the time
+
+When `check` fails on time with no new issue and flat SQL, or the change is
+CPU-heavy (loops over many items, serialization, parsing, templates):
+
+1. `request` with `profile: cpu` (`memory` for memory as well; its time is
+   slower, so compare memory-profiled traces only with each other).
+2. `get_profile` on the trace: functions by self and total time, the hottest
+   paths with `file:line`, time waiting on calls. `kind: memory` gives the
+   peak and allocation sites.
+3. Fix, request again with the same profile, `compare_traces` for the
+   functions whose time changed, then `check` and `report` as above.
+
+Outside `request`, the header `X-Tracepanel-Profile: 1` (or `memory`)
+profiles any request, and goes on to the services it calls.
+
+## Other tools
+
+- `compare_traces(before, after)`: what changed between two traces, when a
+  `report` would be too much (a quick check mid-change).
+- `list_endpoints`: p50, p95 and SQL per call for every endpoint.
+- `list_issues`, `get_issue`: the project's open issues by place in code.
+- `list_calls`: the heaviest statements and calls to Redis, HTTP and others.
+- `search_logs`: log records, by trace too (`trace:` and `has:dump`).
+
+Searches take the console's filters: `route:/api/* status>=500`,
+`has:n+1 duration>200ms`, `kind:task state:FAILURE since:1h`. A wrong filter's
+error lists the known ones.
+
+## Without the MCP tools
+
+In CI or a session where the tools aren't loaded, the agent's command line
+gives the same verdict: `tracepanel-agent check --query "route:/the/path"`
+(exit 1 on FAIL, 2 when it can't check). See the `perf-budgets` skill.

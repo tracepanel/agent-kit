@@ -1,0 +1,17 @@
+{
+  "name": "tracepanel",
+  "owner": {
+    "name": "Tracepanel",
+    "url": "https://tracepanel.dev"
+  },
+  "description": "Tracepanel for coding agents: set it up in any stack, verify each change at runtime and show what changed.",
+  "plugins": [
+    {
+      "name": "tracepanel",
+      "source": "./",
+      "description": "The Tracepanel MCP server, skills to set it up and to verify changes at runtime, and /tracepanel:verify, /tracepanel:why-slow and /tracepanel:report.",
+      "category": "development",
+      "tags": ["observability", "performance", "mcp", "tracing"]
+    }
+  ]
+}

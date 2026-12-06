@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tracepanel": {
+      "command": "tracepanel-agent",
+      "args": ["mcp"]
+    }
+  }
+}
