@@ -8,9 +8,9 @@ the shared store, as before.
 ## The agent on the host
 
 Start it from the workspace, on the shared store, with the agent of the
-version the repos use (`uv run tracepanel-agent` in a Python repo,
-`npx tracepanel-agent` in a JavaScript one, or
-`npx -y @tracepanel/agent@<version>`):
+version the repos use (`uv run tracepanel-agent` in a Python repo, or
+`npx -y @tracepanel/agent@<version>` anywhere; a JavaScript repo installed
+with pnpm has no `tracepanel-agent` on its `.bin`):
 
 ```bash
 tracepanel-agent --dir .tracepanel --listen tcp:127.0.0.1:7701 --serve 127.0.0.1:8765
