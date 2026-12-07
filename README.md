@@ -23,6 +23,7 @@ GET /api/catalog/products: 74 → 2 SQL, 17 ms → 8 ms, 3 N+1 fixed
 | Part | What it does |
 | --- | --- |
 | `tracepanel-setup` skill | Detects the stack, installs the SDK, connects the MCP server (`mcp install`), starts the app and confirms traces arrive. A reference per stack: Django (DRF, Ninja, HTMX, GraphQL, Channels, SPA, SQL Server), Celery, RQ, Huey, django-q2, Dramatiq, FastStream, FastAPI, Flask, Starlette, Falcon, SQLAlchemy, Express, NestJS, Next.js, Nuxt, Vite, Angular, Bun, Go (net/http, gin, Echo, pgx, GORM, go-redis), Spring Boot (Java, Kotlin), Micronaut, Ktor. |
+| `tracepanel-workspace` skill | Sets Tracepanel up in several repositories at once, from the folder that holds them: one agent and store for services that call each other (one console, the Services map, MCP answers across the whole chain) or one per repo, the MCP configs on the shared store, apps in Docker that send to the agent on the host, and a check that one request reads as one tree across the services. |
 | `tracepanel-loop` skill | The loop for any change: `baseline_save`, change, `request`, `check` (PASS or FAIL with a line per rule), `report` shown to you. When to profile, when a request that writes needs your yes. |
 | `perf-budgets` skill | Writes `[budgets]` in `tracepanel.toml` from what the app does today and adds `tracepanel-agent check` to CI, with GitHub Actions annotations. |
 | `/tracepanel:verify [focus]` | Verifies the change in the working tree: the endpoints it touches, requested, checked and reported. |
@@ -46,7 +47,8 @@ From a shell, the same is
 `claude plugin marketplace add tracepanel/agent-kit` and
 `claude plugin install tracepanel@tracepanel`. Then ask in your project:
 "Set up Tracepanel in this project". The `tracepanel-setup` skill does the
-rest.
+rest. From a folder holding several repositories, "Set up Tracepanel in all
+services in this folder" runs the `tracepanel-workspace` skill.
 
 To give the whole team the plugin, commit it in the project's
 `.claude/settings.json`:

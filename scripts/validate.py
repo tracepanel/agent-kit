@@ -21,7 +21,8 @@ FORBIDDEN = [
     re.compile(r"tracepanel-cloud"),
     re.compile(r"tracepanel-docs"),
     re.compile(r"django-classic"),
-    re.compile(r"\.\./tracepanel"),
+    # Sibling checkouts; a link to another skill of this kit (../tracepanel-setup/) is fine.
+    re.compile(r"\.\./tracepanel(?!-(?:setup|loop|workspace)/)"),
 ]
 
 
