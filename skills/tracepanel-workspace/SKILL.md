@@ -34,7 +34,7 @@ Show the user the list: service, stack, port, what it calls.
 | Mode | Pick it when |
 | --- | --- |
 | One shared agent and store (the default) | The services call each other. One console lists them all, the Services page draws an arrow from app to app, and the MCP server follows a request down the whole chain. |
-| An agent per repo | The repos are unrelated, or each team works on its own. Each repo keeps its own `.tracepanel/` and console; a call to another repo links to that repo's console, but the MCP server of a repo sees its own traces only. |
+| An agent per repo | The repos are unrelated, or each team works on its own. Each repo keeps its own `.tracepanel/` and console; a call to another repo links to that repo's console, and a repo's MCP server follows the chain through the other repos' running agents. |
 
 Pick the shared mode when the services call each other and the user didn't
 say otherwise. Ask only when it's unclear whether they belong together.

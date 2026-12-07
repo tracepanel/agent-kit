@@ -41,7 +41,7 @@ repo at once when the team uses direnv:
 
 The agent that runs is the one the first service started, from its own SDK.
 Install the same Tracepanel version in every repo, so the agent, the store's
-format (`traces.v24.sqlite3`: the number is the format) and the MCP server
+format (`traces.v25.sqlite3`: the number is the format) and the MCP server
 agree. Each SDK runs the agent of its own minor version (Python and
 JavaScript install it, Go and Java download it).
 
