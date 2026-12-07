@@ -6,3 +6,5 @@
   `/tracepanel:why-slow`, `/tracepanel:report`. The MCP server comes from the
   project's `mcp install`, not the plugin.
 - Skills: `tracepanel-setup` (per stack), `tracepanel-loop`, `perf-budgets`.
+- `tracepanel-workspace` skill: Tracepanel in several repositories at once,
+  one shared agent and store (or one per repo), Docker apps on a host agent.
