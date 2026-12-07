@@ -1,6 +1,6 @@
 ---
 name: tracepanel-setup
-description: Adds Tracepanel to a project so the coding agent can see what the app does at runtime (SQL, calls, errors, logs, timings) through the tracepanel MCP server. Detects the stack (Django, FastAPI, Flask, Starlette, Falcon, Celery and other Python task queues, Express, NestJS, Next.js, Nuxt, Vite, Angular, Bun, Go, Spring Boot, Micronaut, Ktor), installs the SDK, connects the MCP server with `mcp install`, starts the app and confirms traces arrive. Use when the user asks to set up, install or connect Tracepanel, or when the tracepanel tools are missing or report no traces.
+description: Adds Tracepanel to a project so the coding agent can see what the app does at runtime (SQL, calls, errors, logs, timings) through the tracepanel MCP server. Detects the stack (Django, FastAPI, Flask, Starlette, Falcon, Celery and other Python task queues, Express, NestJS, Next.js, Nuxt, Vite, Angular, Bun, Go, Spring Boot, Micronaut, Ktor), installs the SDK, connects the MCP server (`mcp install`, or by hand before 0.18), starts the app and confirms traces arrive. Use when the user asks to set up, install or connect Tracepanel, or when the tracepanel tools are missing or report no traces.
 ---
 
 # Set up Tracepanel
@@ -49,11 +49,12 @@ and does nothing otherwise, so don't guard it further. Add `.tracepanel/` to
 
 ## 3. Connect the MCP server
 
-Run the SDK's install command in the project root. It writes the server into
-the configs of the coding agents the project uses (`.mcp.json`,
-`.cursor/mcp.json`, `.vscode/mcp.json`, `.codex/config.toml`) with the right
-command for this project, and a short block of instructions into `AGENTS.md`
-(and `CLAUDE.md` when there is one). Running it again changes nothing.
+Run the SDK's install command in the project root, with stdin closed
+(`< /dev/null`). It writes the server into the configs of the coding agents
+the project uses (`.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`,
+`.codex/config.toml`) with the right command for this project, and a short
+block of instructions into `AGENTS.md` (and `CLAUDE.md` when there is one).
+Running it again changes nothing.
 
 | SDK | Command |
 | --- | --- |
@@ -65,6 +66,13 @@ command for this project, and a short block of instructions into `AGENTS.md`
 
 `--client claude,cursor,vscode,codex` (or `all`) names the clients when the
 project has none of their files yet. Show the user the lines it printed.
+
+`mcp install` came with 0.18. An older SDK answers
+`tracepanel-agent: unknown option install` (Python, the agent) or
+`tracepanel-agent mcp: connection closed: initialize request` (JavaScript and
+Go, which start the server instead). Then write the config by hand as
+[mcp-by-hand.md](references/mcp-by-hand.md) shows, and tell the user that
+the SDK's 0.18 does it for them, with more tools.
 
 The project's config is the one place the server is set up: only the SDK
 knows the command that runs it. A coding agent loads a new server when it
@@ -82,11 +90,14 @@ the session); Codex reads `.codex/config.toml` only in a trusted project.
    which creates `.tracepanel/`.
 3. Confirm the trace:
    - with the MCP tools: `find_traces` lists the request (`route:/the/path`);
-     `request` with the path does the request and the check in one call;
-   - without them: `tracepanel-agent check --query "route:/the/path"` (the
-     same agent command the SDK runs, such as `uv run tracepanel-agent check`
-     or `npx --package @tracepanel/agent tracepanel-agent check`) prints a
-     line for the endpoint; "no traces" means none arrived.
+     `request` with the path (0.18) does the request and the check in one
+     call;
+   - without them: `tracepanel-agent check --query "route:/the/path"` (0.18;
+     the same agent command the SDK runs, such as `uv run tracepanel-agent
+     check` or `npx --package @tracepanel/agent tracepanel-agent check`)
+     prints a line for the endpoint; "no traces" means none arrived. Before
+     0.18, a `Tracepanel-Id` header in the response (`curl -s -D - -o
+     /dev/null URL`) says the request was traced.
 4. No trace: check that Tracepanel is on (debug mode or `TRACEPANEL_ENABLED=1`),
    that the process you started is the one that answered, and the app's log
    for a line from Tracepanel. Fix, restart, try again.

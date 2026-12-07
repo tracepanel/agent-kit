@@ -29,8 +29,11 @@ GET /api/catalog/products: 74 → 2 SQL, 17 ms → 8 ms, 3 N+1 fixed
 | `/tracepanel:why-slow <endpoint>` | Where an endpoint's time goes: SQL, calls, issues, a CPU profile when needed. |
 | `/tracepanel:report [title]` | The before/after report of the change, for the PR or the chat. |
 
-The kit needs Tracepanel 0.18 or newer: `mcp install`, `request`, `check`,
-`baseline_save` and `report` came with it.
+The kit is made for Tracepanel 0.18 or newer: `mcp install`, `request`,
+`check`, `baseline_save` and `report` came with it. With 0.17, the setup skill
+writes the MCP config by hand, and the loop and commands use the reading tools:
+curl, `wait_for_trace` and `compare_traces` in place of `request`, `check` and
+`report`. Budgets need 0.18.
 
 ## Install in Claude Code
 
@@ -77,7 +80,9 @@ missing:
 
 It writes the server into `.mcp.json` (and `.cursor/mcp.json`,
 `.vscode/mcp.json`, `.codex/config.toml` for the clients the project uses)
-and a short block on the loop into `AGENTS.md`. Then reload the MCP servers
+and a short block on the loop into `AGENTS.md`. Before 0.18 there is no
+`mcp install`: the skill writes the same entry with the SDK's `mcp` command
+(`uv run tracepanel mcp`, `npx @tracepanel/js mcp`, …). Then reload the MCP servers
 with `/mcp` (or restart Claude Code) and approve `tracepanel`. Commit the
 files, and the team's coding agents get the server with or without the
 plugin.

@@ -13,7 +13,8 @@ set up in the project's config by `mcp install`. If they are missing, use the
 already in the app), then ask the user to reload the MCP servers (`/mcp` in
 Claude Code) and continue once the tools are there. If they answer that
 there is no store, the app hasn't recorded a trace yet: start it and make a
-request.
+request. With an SDK before 0.18 the tools only read: see
+[Before 0.18](#before-018).
 
 ## The loop
 
@@ -92,8 +93,31 @@ Searches take the console's filters: `route:/api/* status>=500`,
 `has:n+1 duration>200ms`, `kind:task state:FAILURE since:1h`. A wrong filter's
 error lists the known ones.
 
+## Before 0.18
+
+The 0.17 server has the reading tools (`find_traces`, `get_trace`,
+`get_profile`, `wait_for_trace`, `compare_traces`, `list_*`, `search_logs`)
+but no `request`, `request_write`, `check`, `baseline_save` or `report`. Run
+the same loop with these:
+
+1. "Before": `find_traces` for a recent trace of each endpoint; none, then
+   make the request with curl (step 2) and take its trace.
+2. Request with curl (`curl -s -o /dev/null -w '%{http_code}'
+   http://127.0.0.1:PORT/the/path`; writes only with the user's yes, as with
+   `request_write`), then `wait_for_trace` with `route:/the/path` and an
+   `after` of just before the request. Profile with the header
+   `X-Tracepanel-Profile: 1`.
+3. `get_trace` for issues, as in step 4 of the loop.
+4. In place of `check` and `report`: `compare_traces` with the before and
+   after trace ids. Show the user its output as it is, then a line on the
+   verdict: faster or slower, SQL up or down, issues fixed or new. Budgets
+   and the baseline aren't checked; say so.
+
+Upgrading the SDK to 0.18 brings `request`, `check` and `report`.
+
 ## Without the MCP tools
 
 In CI or a session where the tools aren't loaded, the agent's command line
 gives the same verdict: `tracepanel-agent check --query "route:/the/path"`
-(exit 1 on FAIL, 2 when it can't check). See the `perf-budgets` skill.
+(exit 1 on FAIL, 2 when it can't check; 0.18 and newer). See the
+`perf-budgets` skill.

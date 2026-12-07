@@ -9,6 +9,7 @@ A budget says what a request or task may cost. The `check` MCP tool and the
 `tracepanel-agent check` command hold the traces to it and answer `PASS` or
 `FAIL` with a line per broken rule. Budgets live in `tracepanel.toml` in the
 project root, committed with the code, so the team and CI share them.
+Both came with Tracepanel 0.18: with an older SDK, upgrade it first.
 
 ## Write them
 

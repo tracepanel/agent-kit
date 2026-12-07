@@ -6,3 +6,6 @@
   `/tracepanel:why-slow`, `/tracepanel:report`. The MCP server comes from the
   project's `mcp install`, not the plugin.
 - Skills: `tracepanel-setup` (per stack), `tracepanel-loop`, `perf-budgets`.
+- Works with the 0.17 SDKs: setup writes the MCP config by hand when there is
+  no `mcp install`; the loop and commands fall back to curl, `wait_for_trace`
+  and `compare_traces`.
