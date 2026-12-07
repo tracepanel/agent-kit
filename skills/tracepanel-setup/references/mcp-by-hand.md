@@ -95,6 +95,38 @@ project's command) prints `tracepanel-agent mcp: connection closed:
 initialize request` and exits; an error about a missing program or package
 means the command is wrong.
 
+## The instructions
+
+`mcp install` also writes a short block for the coding agent into
+`AGENTS.md`, and into `CLAUDE.md` (or `.claude/CLAUDE.md`) when there is one
+that doesn't import `AGENTS.md` (`@AGENTS.md`). For Claude Code alone with a
+`CLAUDE.md`, leave `AGENTS.md` out. Add the block at the end of the file,
+keep the text around it, and replace a block between the same markers that
+is already there. The markers let the 0.18 `mcp install` replace it later.
+The loop in it uses the 0.17 tools:
+
+```markdown
+<!-- tracepanel:start -->
+## Tracepanel
+
+This app records each request, task and command with Tracepanel: its SQL,
+calls, errors, logs and timings, with issues such as N+1 queries found in
+them. The `tracepanel` MCP server reads these traces. Use its tools when:
+
+- an endpoint or task is slow, or runs many SQL queries (N+1);
+- a request fails or a task errors, and you need where and why;
+- you changed code a request runs, to check what it does now.
+
+The loop:
+
+1. Reproduce: make the request (curl), then `wait_for_trace` for its trace.
+2. `get_trace`: the issues, their place in the code and the suggested fix.
+3. Fix the code.
+4. Make the request again, then `compare_traces` before and after: time,
+   SQL, issues fixed or new.
+<!-- tracepanel:end -->
+```
+
 ## The tools before 0.18
 
 The 0.17 server only reads: `find_traces`, `get_trace`, `get_profile`,

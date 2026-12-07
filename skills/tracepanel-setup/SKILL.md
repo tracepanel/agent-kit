@@ -70,9 +70,9 @@ project has none of their files yet. Show the user the lines it printed.
 `mcp install` came with 0.18. An older SDK answers
 `tracepanel-agent: unknown option install` (Python, the agent) or
 `tracepanel-agent mcp: connection closed: initialize request` (JavaScript and
-Go, which start the server instead). Then write the config by hand as
-[mcp-by-hand.md](references/mcp-by-hand.md) shows, and tell the user that
-the SDK's 0.18 does it for them, with more tools.
+Go, which start the server instead). Then write the configs and the
+instructions by hand as [mcp-by-hand.md](references/mcp-by-hand.md) shows,
+and tell the user that the SDK's 0.18 does it for them, with more tools.
 
 The project's config is the one place the server is set up: only the SDK
 knows the command that runs it. A coding agent loads a new server when it
