@@ -8,3 +8,6 @@
 - Skills: `tracepanel-setup` (per stack), `tracepanel-loop`, `perf-budgets`.
 - `tracepanel-workspace` skill: Tracepanel in several repositories at once,
   one shared agent and store (or one per repo), Docker apps on a host agent.
+- Works with the 0.17 SDKs: setup writes the MCP config by hand when there is
+  no `mcp install`; the loop and commands fall back to curl, `wait_for_trace`
+  and `compare_traces`.

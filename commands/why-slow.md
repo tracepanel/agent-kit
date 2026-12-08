@@ -11,7 +11,11 @@ Use the `tracepanel` MCP tools; don't guess from the code alone.
 Before anything else: this needs the `tracepanel` MCP tools. If they aren't
 available, run the `tracepanel-setup` skill (or just the SDK's
 `mcp install` when Tracepanel is already in the app), ask the user to reload
-the MCP servers with `/mcp`, and stop until they are there.
+the MCP servers with `/mcp`, and stop until they are there. With an SDK
+before 0.18 there is no `request`, `check` or `report` tool: request with
+curl, take the trace with `wait_for_trace`, and in place of `check` and
+`report` show the user `compare_traces` of before and after as it is (the
+`tracepanel-loop` skill's "Before 0.18").
 
 1. `request` the endpoint (a path from the argument; a method other than GET
    or HEAD needs `request_write`, which asks the user first). Note the

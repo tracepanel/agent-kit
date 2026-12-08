@@ -7,8 +7,10 @@ pyproject.toml / requirements. Supported: Django 5.2, 6.0, 6.1 on Python 3.11+
 ## Install
 
 `uv add django-tracepanel` (uv.lock present), else `pip install django-tracepanel`.
-Same as `tracepanel[django]`. Extras that pin minimum versions: `drf`, `ninja`,
-`strawberry`, `channels`, `celery`, ... (Graphene, pyodbc, pymssql: none).
+Same as `tracepanel[django]`. `django-tracepanel` has no extras: the ones that
+pin minimum versions are on `tracepanel`, e.g. `uv add 'tracepanel[django,ninja]'`
+(`drf`, `ninja`, `strawberry`, `channels`, `celery`, ...; Graphene, pyodbc,
+pymssql: none).
 
 ## Wire it (classic)
 
