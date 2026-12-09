@@ -83,10 +83,10 @@ use the same minor version as the SDK.
 ## Reading the result
 
 ```text
-FAIL  GET /api/products: 3 of 4 rules broken
+FAIL  GET /api/products: 2 of 3 rules broken
+  ok   no errors
   FAIL new issue: N+1: 24 similar queries · SELECT shop_review at shop/api.py:40
   FAIL sql 74 > 10 (budget GET /api/*)
-  FAIL time 182 ms (baseline 31 ms, +487%)
 ```
 
 With `--format github`, each broken rule is also an annotation on the pull

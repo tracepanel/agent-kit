@@ -31,8 +31,8 @@ GET /api/catalog/products: 74 → 2 SQL, 17 ms → 8 ms, 3 N+1 fixed
 | `/tracepanel:report [title]` | The before/after report of the change, for the PR or the chat. |
 
 The kit is made for Tracepanel 0.18 or newer: `mcp install`, `request`,
-`check`, `baseline_save` and `report` came with it. With 0.17, the setup skill
-writes the MCP config by hand, and the loop and commands use the reading tools:
+`check`, `baseline_save` and `report` came with it. With an older SDK, such
+as Java's 0.16, the setup skill writes the MCP config by hand, and the loop and commands use the reading tools:
 curl, `wait_for_trace` and `compare_traces` in place of `request`, `check` and
 `report`. Budgets need 0.18.
 
@@ -78,13 +78,16 @@ missing:
 | Python with pip | `tracepanel mcp install`, from the project's virtualenv |
 | JavaScript | `npx @tracepanel/js mcp install` |
 | Go | `go run github.com/tracepanel/tracepanel-go/cmd/tracepanel mcp install` |
-| Java, Kotlin | `tracepanel-agent mcp install`, with the agent on `PATH` (`npm install -g @tracepanel/agent`) |
+| Java, Kotlin (SDK 0.16) | No `mcp install` yet: `claude mcp add --scope project tracepanel -- npx -y @tracepanel/agent@0.16.0 mcp` |
 
 It writes the server into `.mcp.json` (and `.cursor/mcp.json`,
 `.vscode/mcp.json`, `.codex/config.toml` for the clients the project uses)
 and a short block on the loop into `AGENTS.md`. Before 0.18 there is no
 `mcp install`: the skill writes the same entry with the SDK's `mcp` command
-(`uv run tracepanel mcp`, `npx @tracepanel/js mcp`, …). Then reload the MCP servers
+(`uv run tracepanel mcp`, `npx @tracepanel/js mcp`, …). The Java SDK is at
+0.16 until its next release, so Java projects get the agent of 0.16 by hand,
+with the tools that read traces; `mcp install`, `request`, `check` and
+`report` come to Java with its next release. Then reload the MCP servers
 with `/mcp` (or restart Claude Code) and approve `tracepanel`. Commit the
 files, and the team's coding agents get the server with or without the
 plugin.

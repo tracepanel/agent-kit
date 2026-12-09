@@ -25,9 +25,10 @@ such as Apollo Server's standalone one) still records: find the trace with
 
 ## Read the trace
 
-With the MCP tools in this session: `get_trace` with the id. Its answer
-ends with the chain, the traces the request reached in the other services,
-by service: `chain: 2 traces down its calls (library-api)`. `list_calls` with
+With the MCP tools in this session: `get_trace` with the id. Its answer has
+a line on the chain, how many traces the request reached in the other
+services and which services:
+`chain: 3 traces down its calls (orders, payments)`. `list_calls` with
 `trace` and the id lists the calls of the whole chain by app, such as each
 service's SQL, and `search_logs` with `trace` their log records.
 `find_traces` with `service:<name>` lists each service's traces.
