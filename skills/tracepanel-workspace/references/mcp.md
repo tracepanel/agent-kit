@@ -16,8 +16,16 @@ with `--dir` and the store's path from that root:
 uv run tracepanel mcp install --dir ../.tracepanel                                    # Python with uv
 npx @tracepanel/js mcp install --dir ../.tracepanel                                   # JavaScript
 go run github.com/tracepanel/tracepanel-go/cmd/tracepanel mcp install --dir ../.tracepanel  # Go
-tracepanel-agent mcp install --dir ../.tracepanel                                     # Java, Kotlin
 ```
+
+Java and Kotlin: the Java SDK is at 0.16 until its next release, and the
+agent of 0.16 has no `mcp install`. On the shared store, which the agent of
+0.18 serves (see [shared-store.md](shared-store.md)), connect the agent of
+0.18 by hand: `claude mcp add --scope project tracepanel -- npx -y
+@tracepanel/agent@0.18.0 mcp --dir ../.tracepanel`. A Java repo with a store
+of its own gets the agent of its version instead: `claude mcp add --scope
+project tracepanel -- npx -y @tracepanel/agent@0.16.0 mcp`, with the tools
+that read traces only.
 
 It writes the server with `--dir ../.tracepanel` after the SDK's `mcp`
 command, into the configs of the coding agents the repo uses, and the block
@@ -49,7 +57,7 @@ server's environment; it works with every version:
 | Python without uv | `.venv/bin/tracepanel` | `["mcp"]` | the same |
 | JavaScript | `npx` | `["@tracepanel/js", "mcp"]` | `env` `TRACEPANEL_DIR` |
 | Go | `go` | `["run", "github.com/tracepanel/tracepanel-go/cmd/tracepanel", "mcp"]` | `env` `TRACEPANEL_DIR` |
-| Java, Kotlin | `tracepanel-agent` | `["mcp", "--dir", "../.tracepanel"]` | `--dir` |
+| Java, Kotlin | `npx` | `["-y", "@tracepanel/agent@0.18.0", "mcp", "--dir", "../.tracepanel"]` | `--dir` |
 
 That is `.mcp.json` for Claude Code. Cursor's `.cursor/mcp.json` has the same
 shape; VS Code's `.vscode/mcp.json` names the key `servers`; Codex's
@@ -69,7 +77,7 @@ agent's `mcp` command at the version the repos use, from npm:
     "tracepanel": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@tracepanel/agent@0.17.0", "mcp", "--dir", ".tracepanel"]
+      "args": ["-y", "@tracepanel/agent@0.18.0", "mcp", "--dir", ".tracepanel"]
     }
   }
 }
@@ -79,7 +87,8 @@ With 0.18 or newer, `mcp install` writes it and the `AGENTS.md` block:
 `npx -y @tracepanel/agent@0.18.0 mcp install --dir .tracepanel --command "npx -y @tracepanel/agent@0.18.0 mcp"`.
 `tracepanel-agent mcp --dir .tracepanel`, with the agent on `PATH`, works as
 well. Pin the version: an agent of another minor may read another store
-format and find nothing.
+format and find nothing. The one exception is Java, still at 0.16: its
+services share the store of the 0.18 agent, so the server there is 0.18 too.
 
 ## Check
 

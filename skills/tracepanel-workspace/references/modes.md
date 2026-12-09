@@ -32,8 +32,11 @@ tracepanel-setup leaves it.
 - The Services page has no arrows between repos.
 - A repo's MCP server asks the other agents too, as the console does: its
   `get_trace`, `list_calls`, `search_logs` and `get_profile` follow a request
-  into the other repos, with links to their consoles. It reaches only the
-  agents that run: a repo whose services aren't started has no agent to ask.
+  into the other repos, and on from those into the next ones, with links to
+  their consoles. It reaches only the agents that run: a repo whose services
+  aren't started has no agent to ask. An agent that doesn't answer in time is
+  named in the answer as one that didn't answer (not as "not traced"), and
+  its traces are left out.
 - Only one agent holds an OTLP port. The first to start takes
   `127.0.0.1:4318`; give each other repo `TRACEPANEL_OTLP=127.0.0.1:4319`
   (4320, ...) or `TRACEPANEL_OTLP=off`, in the environment its services start

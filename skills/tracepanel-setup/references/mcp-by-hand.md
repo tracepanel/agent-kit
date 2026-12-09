@@ -26,7 +26,8 @@ answer means: write the config by hand, as below.
 | Python without uv | `.venv/bin/tracepanel` (the project's virtualenv) | `["mcp"]` |
 | JavaScript | `npx` | `["@tracepanel/js", "mcp"]` |
 | Go | `go` | `["run", "github.com/tracepanel/tracepanel-go/cmd/tracepanel", "mcp"]` |
-| Java, Kotlin, anything else | `tracepanel-agent` | `["mcp"]` |
+| Java, Kotlin (SDK 0.16) | `npx` | `["-y", "@tracepanel/agent@0.16.0", "mcp"]` (the agent of the SDK's version) |
+| Anything else | `tracepanel-agent` | `["mcp"]` |
 
 The coding agent must find the command on its `PATH`; if it can't, give the
 full path to the program. The examples below use the Python one with uv.

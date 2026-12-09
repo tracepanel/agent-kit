@@ -17,9 +17,9 @@ module runs in its own folder, Django's root is `BASE_DIR`.
 | --- | --- | --- | --- |
 | Python | `dir = "../.tracepanel"` under `[tool.tracepanel]` in `pyproject.toml` (or `tracepanel.toml`), or `TRACEPANEL_DIR` | `service`, or `TRACEPANEL_SERVICE`; default the root folder's name | `root`: the working directory; Django's `BASE_DIR` |
 | JavaScript (Node, Bun, Next.js, Nuxt, NestJS, Express) | `TRACEPANEL_DIR` in the environment of the dev command | `TRACEPANEL_SERVICE`; default `name` in `package.json` | `TRACEPANEL_ROOT`, else the working directory |
-| JavaScript, Vite plugin (a SPA) | `TRACEPANEL_DIR`, or the plugin's `dir` option for the folder that holds the store (`tracepanel({ dir: ".." })`) | the plugin's `service` | Vite's root; a relative store is looked for from there up |
+| JavaScript, Vite plugin (a SPA) | `TRACEPANEL_DIR`, or the plugin's `dir` option for the folder that holds the store (`tracepanel({ dir: ".." })`) | `browser: { service }` in the plugin's options (`tracepanel({ browser: { service: "web" } })`) | Vite's root; a relative store is looked for from there up |
 | Go | `TRACEPANEL_DIR`, or `StoreDir` in `tracepanel.Setup(tracepanel.Config{...})` | `TRACEPANEL_SERVICE` or `Service`; default the executable's name | the working directory |
-| Java, Kotlin | `TRACEPANEL_DIR`, or `tracepanel.dir` in `application.properties`/`.yml` (Spring Boot, Micronaut) or `application.conf` (Ktor) | `TRACEPANEL_SERVICE` or `tracepanel.service`; default `spring.application.name`, Ktor's `ktor.application.id` | `TRACEPANEL_ROOT`, else the working directory |
+| Java, Kotlin | `TRACEPANEL_DIR`, or `tracepanel.dir` in `application.properties`/`.yml` (Spring Boot) or `application.conf` (Ktor) | `TRACEPANEL_SERVICE` or `tracepanel.service`; default `spring.application.name`, Ktor's `ktor.application.id` | `TRACEPANEL_ROOT`, else the working directory |
 
 Prefer what the repo commits, so the whole team gets it:
 
@@ -44,6 +44,15 @@ Install the same Tracepanel version in every repo, so the agent, the store's
 format (`traces.v25.sqlite3`: the number is the format) and the MCP server
 agree. Each SDK runs the agent of its own minor version (Python and
 JavaScript install it, Go and Java download it).
+
+Java is the exception for now: its SDK is at 0.16 until its next release,
+and the agent of 0.16 writes the store as `traces.v24.sqlite3`. With Java
+services in the workspace, either give them a store of their own (their own
+`.tracepanel/`, and the 0.16 agent's MCP server in their repo), or start the
+shared agent of 0.18 yourself before any service, as
+[docker.md](docker.md) shows, so the Java services send to it. A 0.16 agent
+that starts first serves its v24 store, and the 0.18 MCP server sees no
+traces.
 
 ## OTLP
 

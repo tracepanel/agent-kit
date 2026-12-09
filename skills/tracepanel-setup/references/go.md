@@ -6,7 +6,7 @@ Signs: `go.mod`; `net/http`, `github.com/gin-gonic/gin`, `github.com/labstack/ec
 
 ## Install
 
-`<version>`: the latest release from tracepanel.dev/docs/go (v0.17.0 at the
+`<version>`: the latest release from tracepanel.dev/docs/go (v0.18.0 at the
 time of writing). Every `tracepanel-go` module goes at the same version.
 
 ```bash

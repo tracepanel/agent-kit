@@ -62,10 +62,26 @@ Running it again changes nothing.
 | Python without uv | `tracepanel mcp install` from the project's virtualenv, as `.venv/bin/tracepanel mcp install` |
 | JavaScript | `npx @tracepanel/js mcp install` |
 | Go | `go run github.com/tracepanel/tracepanel-go/cmd/tracepanel mcp install` (the version in `go.mod`) |
-| Java, Kotlin, anything else | `tracepanel-agent mcp install` (the agent on `PATH`, as from `npm install -g @tracepanel/agent`) |
+| Java, Kotlin | No `mcp install` yet: see below |
+| Anything else (OpenTelemetry only) | `tracepanel-agent mcp install` (the agent on `PATH`, as from `npm install -g @tracepanel/agent@0.18`) |
 
 `--client claude,cursor,vscode,codex` (or `all`) names the clients when the
 project has none of their files yet. Show the user the lines it printed.
+
+Java and Kotlin: the Java SDK is at 0.16 until its next release, and the
+agent of 0.16 has no `mcp install`, no `request`, `check`, `report` or
+`annotate`, only the tools that read traces. Connect the agent of the SDK's
+version by hand:
+
+```bash
+claude mcp add --scope project tracepanel -- npx -y @tracepanel/agent@0.16.0 mcp
+```
+
+For the other clients, write the same command (`npx`, args `["-y",
+"@tracepanel/agent@0.16.0", "mcp"]`) as
+[mcp-by-hand.md](references/mcp-by-hand.md) shows. Tell the user that
+`mcp install` and the tools that verify a change come to Java with its next
+release.
 
 `mcp install` came with 0.18. An older SDK answers
 `tracepanel-agent: unknown option install` (Python, the agent) or
@@ -90,14 +106,16 @@ the session); Codex reads `.codex/config.toml` only in a trusted project.
    which creates `.tracepanel/`.
 3. Confirm the trace:
    - with the MCP tools: `find_traces` lists the request (`route:/the/path`);
-     `request` with the path (0.18) does the request and the check in one
-     call;
+     `request` with the path (0.18) makes the request and returns the trace
+     it left (it doesn't check it: `check` does);
    - without them: `tracepanel-agent check --query "route:/the/path"` (0.18;
      the same agent command the SDK runs, such as `uv run tracepanel-agent
      check` or `npx --package @tracepanel/agent tracepanel-agent check`)
-     prints a line for the endpoint; "no traces" means none arrived. Before
-     0.18, a `Tracepanel-Id` header in the response (`curl -s -D - -o
-     /dev/null URL`) says the request was traced.
+     prints a line for the endpoint. On a fresh store it may print `FAIL`
+     and exit 1, for an issue the app already has: the trace arrived all the
+     same. Only `No traces` (exit 2) means none arrived. Before 0.18, a
+     `Tracepanel-Id` header in the response (`curl -s -D - -o /dev/null
+     URL`) says the request was traced.
 4. No trace: check that Tracepanel is on (debug mode or `TRACEPANEL_ENABLED=1`),
    that the process you started is the one that answered, and the app's log
    for a line from Tracepanel. Fix, restart, try again.

@@ -44,8 +44,9 @@ say otherwise. Ask only when it's unclear whether they belong together.
 
 For each service, do steps 2 and 4 of
 [tracepanel-setup](../tracepanel-setup/SKILL.md): install the SDK as the
-stack's reference says, the **same Tracepanel version in every repo**, wire
-it, add `.tracepanel/` to the repo's `.gitignore`. Then, in the shared mode,
+stack's reference says, the **same Tracepanel version in every repo** (Java
+is still at 0.16: see the note in
+[shared-store.md](references/shared-store.md)), wire it, add `.tracepanel/` to the repo's `.gitignore`. Then, in the shared mode,
 point it at the shared store with the setting
 [shared-store.md](references/shared-store.md) gives for its SDK, and give it a
 `service` name if its default isn't clear. Add `.tracepanel/` to the

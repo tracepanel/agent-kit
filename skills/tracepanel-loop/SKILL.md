@@ -32,9 +32,9 @@ request. With an SDK before 0.18 the tools only read: see
    - `request` with the path (GET or HEAD) returns the status, time, body and
      the trace it left. Request every endpoint the change touches, including
      ones it could slow down indirectly (a shared serializer, a model method).
-   - For POST, PUT, PATCH or DELETE use `request_write`: it changes the app's
-     data, so the client asks the user first. Say which request and why
-     before calling it. Prefer a test or a seeded dev database for writes.
+   - For POST, PUT, PATCH, DELETE or OPTIONS use `request_write`: it can
+     change the app's data, so the client asks the user first. Say which
+     request and why before calling it. Prefer a test or a seeded dev database for writes.
    - Tasks: request the endpoint that enqueues the task, then
      `wait_for_trace` with `kind:task task:<its name>`. Tests: run them with
      Tracepanel on (such as `pytest --tracepanel`), then `find_traces` with
@@ -59,10 +59,14 @@ request. With an SDK before 0.18 the tools only read: see
    with `report.md` and a snapshot HTML file of each trace. Put the Markdown
    in the PR description when you open one, and name the snapshot files to
    attach.
+7. **`annotate`** the trace after the change with a line on what you changed
+   and why, such as `N+1 removed with select_related(), commit abc123`. The
+   user sees it on the trace in the console and the panel, and on the
+   console's Agent page. `report` notes its own summary there by itself.
 
-One `check` per round, one `report` at the end. When several endpoints
-changed, report the one that matters most and list the others' `check`
-lines.
+One `check` per round, one `report` and one `annotate` at the end. When
+several endpoints changed, report the one that matters most and list the
+others' `check` lines.
 
 ## Profile when SQL doesn't explain the time
 

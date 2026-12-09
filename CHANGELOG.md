@@ -11,3 +11,5 @@
 - Works with the 0.17 SDKs: setup writes the MCP config by hand when there is
   no `mcp install`; the loop and commands fall back to curl, `wait_for_trace`
   and `compare_traces`.
+- Java 0.16 connects the agent of its version by hand; Docker setups pass
+  the agent's token; the loop ends with `annotate`.

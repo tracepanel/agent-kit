@@ -9,7 +9,9 @@ Micronaut 4.10 (Java 17+) and 5 (Java 25), with Netty.
 ## Install
 
 `<version>`: the latest `dev.tracepanel:tracepanel-micronaut` from
-tracepanel.dev/docs/java or Maven Central (0.17.0 at the time of writing).
+tracepanel.dev/docs/java or Maven Central. Micronaut comes with the Java
+SDK's next release: Maven Central has the SDK at 0.16.0, with Spring Boot
+and Ktor only. Without `tracepanel-micronaut` there, tell the user and stop.
 
 With the Micronaut Gradle plugin, `developmentOnly` already exists:
 
@@ -95,16 +97,19 @@ curl -i http://127.0.0.1:8080/api/catalog/products
 
 ## MCP command
 
-The JVM SDK keeps the agent in the user cache, off `PATH`. Put the agent on
-`PATH` once, then set the server up from the project directory:
+The Java SDK is at 0.16 until its next release. The agent of 0.16 has no
+`mcp install` and only the tools that read traces (no `request`, `check`,
+`report` or `annotate`). Connect the agent of the SDK's version by hand, from
+the project directory:
 
 ```bash
-npm install -g @tracepanel/agent
-tracepanel-agent mcp install
+claude mcp add --scope project tracepanel -- npx -y @tracepanel/agent@0.16.0 mcp
 ```
 
-It writes the server into the project's `.mcp.json` (and the other clients'
-configs) as `tracepanel-agent mcp`, run from the project directory.
+Other clients get the same command (`npx`, args `["-y",
+"@tracepanel/agent@0.16.0", "mcp"]`), as [mcp-by-hand.md](mcp-by-hand.md)
+shows. `mcp install` and the tools that verify a change come to Java with its
+next release.
 
 ## Pitfalls
 
